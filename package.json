@@ -11,9 +11,9 @@
     "test-coverage": "jest --coverage",
     "build": "tsc",
     "format": "prettier --write .",
-    "check-exports": "attw --pack . --profile esm-only ",
+    "check-exports": "attw --pack .",
     "check-format": "prettier --check .",
-    "ci": "npm run build && npm run check-format && npm run check-exports",
+    "ci": "npm run build && npm run check-format && npm run check-exports && npm test",
     "prepublishOnly": "npm run ci",
     "local-release": "changeset version && changeset publish"
   },
@@ -35,7 +35,12 @@
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "import": "./dist/index.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     }
-  }
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.ts"
 }
